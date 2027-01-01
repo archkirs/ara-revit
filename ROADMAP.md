@@ -215,7 +215,7 @@ We are developing a dedicated module for the Autodesk Revit Family Editor.
 
 #### Families from manufacturers’ catalogs
 
-We have tested the creation of a [detailed fireplace family](CASE-STUDIES.md#fireplace) from a manufacturer’s technical documentation. Separate [furniture trials](CASE-STUDIES.md#parametric-furniture) verified parametric types, materials and schedules.
+We have tested the creation of a [detailed fireplace family](CASE-STUDIES.md#fireplace) from a manufacturer’s technical documentation.
 
 The next step is a single workflow that can start with a product URL, data sheet, drawing or set of images. ARA should identify the product, extract its dimensions, build editable geometry and populate relevant information such as manufacturer, product code, finish, materials and source links.
 
@@ -664,7 +664,6 @@ We will regularly publish selected trials that show how AI can contribute to pro
 |---|---|
 | [Structural framing from PDF drawings](CASE-STUDIES.md#structural-framing) | Earlier Revit MCP implementation · 2–3 hours of modeling, estimated |
 | [A fireplace family from a manufacturer’s drawing](CASE-STUDIES.md#fireplace) | ARA development module · About 13 minutes to the first saved RFA · [Download the verified family](https://github.com/archkirs/ara-revit/raw/refs/heads/main/samples/rumford-1500b/Renaissance%20Rumford%201500B.rfa) |
-| [Parametric furniture families](CASE-STUDIES.md#parametric-furniture) | Experimental tools · About 90 seconds to model the table, estimated |
 | Architectural modeling from a design brief | Partially tested |
 | Automated production of construction documents | Partially tested |
 | Detailed timber framing | In development |

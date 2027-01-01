@@ -50,9 +50,8 @@ How much work can an architect hand over in a single session? These studies show
 |---|---:|---|
 | [Structural framing from three PDFs](CASE-STUDIES.md#structural-framing) | **2–3 hours** | 382 framing elements in the coordination selection, using an earlier ARCHKIRS Revit MCP implementation. |
 | [From a product name to a fireplace family](CASE-STUDIES.md#fireplace) | **About 13 minutes** | First editable RFA saved with the experimental ARA Family Authoring module. |
-| [Parametric furniture](CASE-STUDIES.md#parametric-furniture) | **About 90 seconds** | A table family with adjustable dimensions, later checked with two types and a furniture schedule. |
 
-The architect estimated the framing and table times. The fireplace interval was logged from the empty Family Editor to the first save. Source research, later revisions and independent checks took additional time.
+The architect estimated the time spent modeling the framing. The fireplace interval was logged from the empty Family Editor to the first save. Source research, later revisions and independent checks took additional time.
 
 **Try the result in Revit** · [Download the Renaissance Rumford 1500B fireplace family (.rfa)](https://github.com/archkirs/ara-revit/raw/refs/heads/main/samples/rumford-1500b/Renaissance%20Rumford%201500B.rfa) · [Sample notes](samples/rumford-1500b/README.md)
 

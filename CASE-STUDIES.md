@@ -10,11 +10,10 @@ An architect can spend hours translating a product drawing into a Revit family o
 |---|---:|---|
 | 01 · [Structural framing from PDF drawings](#structural-framing) | **2–3 hours** | Estimated time to model the framing in a copy of the architectural project. |
 | 02 · [From a product name to a Revit family](#fireplace) | **About 13 minutes** | From an empty Family Editor to the first saved fireplace family. |
-| 03 · [Parametric furniture](#parametric-furniture) | **About 90 seconds** | Estimated time to create the parametric table family. |
 
 [Download the Rumford 1500B family for Revit (.rfa)](https://github.com/archkirs/ara-revit/raw/refs/heads/main/samples/rumford-1500b/Renaissance%20Rumford%201500B.rfa) · [How to open and place it](samples/rumford-1500b/README.md)
 
-The framing and table times are the architect’s estimates. The fireplace time comes from the modeling log. The times describe individual trials. Source research, later refinement, drawing production and independent verification are outside these modeling times. Each study identifies the software used, including earlier ARCHKIRS tools and experimental ARA modules.
+The architect estimated the time spent modeling the framing. The fireplace time comes from the modeling log. The times describe individual trials. Source research, later refinement, drawing production and independent verification are outside these modeling times. Each study identifies the software used, including earlier ARCHKIRS tools and experimental ARA modules.
 
 [Upcoming studies](#upcoming-studies) · [Testing methodology](#testing-methodology)
 
@@ -302,135 +301,6 @@ We plan to bring document analysis, geometry creation and parametric behavior to
 #### Try the family in Revit
 
 [Download the verified RFA](https://github.com/archkirs/ara-revit/raw/refs/heads/main/samples/rumford-1500b/Renaissance%20Rumford%201500B.rfa) · [Read the sample notes](samples/rumford-1500b/README.md) · [View the manufacturer’s product page](https://icc-rsf.com/fireplace/renaissance/rumford-1500/)
-
----
-
-<a name="parametric-furniture"></a>
-
-## 03 · Parametric furniture families
-
-**About 90 seconds to create the parametric table family** · Architect’s estimate
-
-We started with the dimensions and the relationship between the tabletop and the legs. The result was a Revit family with editable dimensions. We then tested two types, placed both in a project and verified the furniture schedule. The estimate covers the initial family creation. The follow-up tests are described separately below.
-
-| Study details | Description |
-|---|---|
-| Date | December 2026 |
-| Software | Autodesk Revit 2026.4 |
-| Technology | Experimental ARA Family Editor tools |
-| Revit category | Furniture |
-| Outputs | RFA and RVT |
-| Status | Internal trial completed |
-
-### 1. The assignment
-
-An architect needs to be able to change the dimensions of a furniture family, assign materials, select different types and rely on the information in the project schedule.
-
-We tested whether ARA could create a parametric family, manage its geometric relationships and check its behavior after loading it into a project. We chose a rectangular table with four legs because every component has a straightforward geometry that can be measured independently.
-
-### 2. Objectives
-
-- Create a furniture family with dimensional relationships and multiple types.
-- Assign different materials to the components.
-- Test whether edits to one type leave the other type intact.
-- Load the family into Revit and place multiple instances.
-- Create a furniture schedule.
-- Verify the saved family and project after reopening both files.
-
-### 3. Building the parametric model
-
-The family comprised a tabletop and four legs. Parameters controlled the overall table height, top thickness and leg height.
-
-The family used the following relationship.
-
-**Leg height = Overall table height − Top thickness**
-
-Changing the overall height or top thickness should resize the legs to preserve the specified height of the table. Separate material assignments allowed the top and legs to have different finishes.
-
-### 4. Creating the family types
-
-The final trial used two types of the same family. A01 and A02 were the marks of the placed instances.
-
-| Parameter | A01 | A02 |
-|---|---:|---:|
-| Family type | H735_T30 | H830_T42 |
-| Length | 1,560 mm | 1,560 mm |
-| Width | 760 mm | 760 mm |
-| Overall height | 735 mm | 830 mm |
-| Top thickness | 30 mm | 42 mm |
-| Leg height | 705 mm | 788 mm |
-| Number of legs | 4 | 4 |
-
-Each type had its own combination of materials and graphic properties.
-
-### 5. Testing parametric behavior
-
-We changed type parameters and measured the resulting geometry. The checks covered overall height, top thickness, individual leg heights, relative component positions, constraints and material assignments.
-
-In a separate controlled test, we temporarily changed the dimensions and materials of the first type. After Revit regenerated the family, the second type retained its original parameters, dimensions and materials. We then rolled back the temporary changes.
-
-### 6. Measuring the geometry
-
-We inspected the solids, edges, faces and volumes of both types. We checked the material assigned to the tabletop and to each leg separately.
-
-| Measure | A01 | A02 |
-|---|---:|---:|
-| Solids | 5 | 5 |
-| Straight edges checked | 60 | 60 |
-| Faces checked | 30 | 30 |
-| Measured volume | 0.045720 m³ | 0.0611424 m³ |
-| Specified dimensions matched | Yes | Yes |
-
-### 7. Loading the family into a project
-
-We created a separate Revit project, loaded the family and placed one instance of each type.
-
-We checked that both types were available, the placed geometry matched the intended dimensions, the materials were assigned correctly and the 3D view showed the differences between the instances.
-
-We also tested loading the saved family and placing each type temporarily in an existing project. Those placements were rolled back after inspection.
-
-### 8. Creating and checking the schedule
-
-The furniture schedule revealed a problem in the initial verification routine. It expected the schedule body to contain only item rows. An inspection of the actual Revit schedule showed a row of column headings and a blank row before the two furniture entries.
-
-We updated the check to account for the actual row structure. A later trial identified both instances in the schedule and confirmed the family and type names.
-
-The finding improved how the development tools verify Revit schedules.
-
-### 9. Reopening the files
-
-We saved and reopened the RFA and the test RVT. We confirmed that the family geometry, both types, their dimensions and materials, the instance positions and the schedule data had been preserved. Revit reported no warnings in the reopened test project.
-
-We also reviewed the starting 3D view. In the first composition, the tables appeared small and nearly overlapped in projection. We revised the camera orientation and framing. On reopening the new example, both tables were fully visible without zooming, and all eight legs could be distinguished.
-
-### 10. Results
-
-| Measure | Result |
-|---|---:|
-| Parametric families in the final example | 1 |
-| Family types | 2 |
-| Placed instances | 2 |
-| Components per instance | 5 |
-| Edges checked across both types | 120 |
-| Faces checked across both types | 60 |
-| Parametric relationships | Verified |
-| Type independence | Verified in the controlled test |
-| Material assignments | Verified |
-| Schedule | Created and checked |
-| RFA and RVT reopened | Yes |
-| Warnings in the final test project | 0 |
-
-### 11. What the study established
-
-ARA’s development tools created a parametric Revit family with multiple types, dimensional relationships and separate material assignments. The tests also covered placement, scheduling and reopening the saved files.
-
-These results apply to the geometry and relationships tested. Preparing the example required local development tools.
-
-#### Next steps for ARA
-
-Further work will cover chairs, cabinets and other furniture, nested families, variable numbers of repeated components, adjustable profiles and complex surfaces. We also plan to connect geometry with product data, manage visibility and levels of detail, create product variants and populate manufacturer information.
-
-Combining this work with the fireplace study will help us develop a workflow for building complex parametric BIM components from product documentation or a link to a selected item.
 
 ---
 
