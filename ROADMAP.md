@@ -6,9 +6,9 @@
 
 **Current stage** · Active development and internal testing
 
-**Alpha 1** · First public release targeted for March 31, 2027
+**Alpha 1** · The first public release depends on the [release criteria](#release).
 
-[Current capabilities](#capabilities) · [Alpha 1 scope](#alpha-1) · [Calendar](#calendar) · [Release criteria](#release) · [Updates](#updates) · [Specialist programs](#specialist-programs) · [Architectural assistant](#assistant) · [AI providers](#platforms)
+[Current capabilities](#capabilities) · [Alpha 1 scope](#alpha-1) · [Development sequence](#calendar) · [Release criteria](#release) · [Updates](#updates) · [Specialist programs](#specialist-programs) · [Architectural assistant](#assistant) · [AI providers](#platforms)
 
 ## Development strategy
 
@@ -95,8 +95,6 @@ These labels describe development progress. Each feature must qualify separately
 <a name="alpha-1"></a>
 
 ## Phase 1 · Preparing the first public alpha
-
-**January–March 2027**
 
 The goal is an installable version of ARA that lets an architect connect an AI service to Revit and carry out architectural work without developer tools.
 
@@ -360,21 +358,21 @@ We also plan separate tests on unfamiliar projects to see how well proven method
 
 <a name="calendar"></a>
 
-## Alpha 1 development calendar
+## Alpha 1 development sequence
 
-The dates below set the sequence for development and acceptance testing. Some features already exist and will be tested again in the installed product.
+We will test existing features again in the installed product. Each end-to-end trial will record the work completed, the time spent modeling, the decisions the architect made and the checks performed afterward.
 
-| Period in 2027 | Work and verification |
+| Step | Work and verification |
 |---|---|
-| **January 4–8** | Test installation, ChatGPT connection, access control, first use and reconnection. |
-| **January 11–15** | Connect existing Revit tools and complete a task that includes issuing drawings. |
-| **January 18–29** | Test architectural modeling, element editing and the creation and verification of parametric families. |
-| **February 1–17** | Test structure, finishes, timber framing, structural systems and dependencies between building elements. |
-| **February 18–26** | Extend Dynamo integration and test siding and roofing layouts. |
-| **March 1–5** | Model a building from drawings, prepare a drawing set, revise the model and reissue the set. |
-| **March 8–12** | Resolve gaps and finalize the Alpha 1 feature list. |
-| **March 15–30** | Review security, installation on independent computers, recovery, the interface, documentation and the release package. |
-| **March 31** | Decide whether the first public alpha is ready for release. |
+| 1 | Test installation, ChatGPT connection, access control, first use and reconnection. |
+| 2 | Connect existing Revit tools and complete a task that includes issuing drawings. |
+| 3 | Test architectural modeling, element editing and the creation and verification of parametric families. |
+| 4 | Test structure, finishes, timber framing, structural systems and dependencies between building elements. |
+| 5 | Extend Dynamo integration and test siding and roofing layouts. |
+| 6 | Model a building from drawings, prepare a drawing set, revise the model and reissue the set. |
+| 7 | Resolve gaps and finalize the Alpha 1 feature list. |
+| 8 | Review security, installation on independent computers, recovery, the interface, documentation and the release package. |
+| 9 | Decide whether the first public alpha is ready for release. |
 
 ### End-to-end trial before release
 
@@ -664,9 +662,9 @@ We will regularly publish selected trials that show how AI can contribute to pro
 
 | Study | Status |
 |---|---|
-| [Structural framing from PDF drawings](CASE-STUDIES.md#structural-framing) | Completed with the earlier Revit MCP implementation |
-| [A fireplace family from a manufacturer’s drawing](CASE-STUDIES.md#fireplace) | Completed with the ARA development module |
-| [Parametric furniture families](CASE-STUDIES.md#parametric-furniture) | Internal trials completed |
+| [Structural framing from PDF drawings](CASE-STUDIES.md#structural-framing) | Earlier Revit MCP implementation · 2–3 hours of modeling, estimated |
+| [A fireplace family from a manufacturer’s drawing](CASE-STUDIES.md#fireplace) | ARA development module · About 13 minutes to the first saved RFA · [Download the verified family](https://github.com/archkirs/ara-revit/raw/refs/heads/main/samples/rumford-1500b/Renaissance%20Rumford%201500B.rfa) |
+| [Parametric furniture families](CASE-STUDIES.md#parametric-furniture) | Experimental tools · About 90 seconds to model the table, estimated |
 | Architectural modeling from a design brief | Partially tested |
 | Automated production of construction documents | Partially tested |
 | Detailed timber framing | In development |

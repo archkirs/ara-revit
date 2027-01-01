@@ -4,11 +4,11 @@
 
 ARCHKIRS Revit Agent (ARA) is a professional add-in for architectural design, building information modeling (BIM) and construction documentation in Autodesk Revit.
 
-ARA connects large language models (LLMs) to Revit so architects can describe what they want to design or change in everyday language.
+Describe the task in everyday language, confirm the design decisions and continue working in Revit. ARA connects large language models (LLMs) to Revit so architects can spend less time transferring information from drawings and catalogs into the model.
 
 We are developing and testing ARA with ChatGPT. The architecture also allows us to add support for Claude, Gemini, Grok and locally hosted language models.
 
-**In active development · Target date for Alpha 1 — March 31, 2027**
+**In active development · Internal testing with ChatGPT and Revit 2026.4**
 
 [Roadmap](ROADMAP.md) · [Case studies](CASE-STUDIES.md) · [ARCHKIRS](https://archkirs.site)
 
@@ -44,21 +44,17 @@ Longer-term plans include building services design, site and landscape modeling,
 
 ## Case studies
 
-### Structural framing from PDF drawings
+How much work can an architect hand over in a single session? These studies show the time spent on modeling and what the architect could use afterward.
 
-Using the structural engineer’s drawings, we modeled beams, joists, rafters and headers in a working copy of an existing architectural model. The study covered **382 framing elements**. It revealed a beam projecting beyond an exterior wall and produced drawings for review with the engineer.
+| Assignment | Modeling time | Result |
+|---|---:|---|
+| [Structural framing from three PDFs](CASE-STUDIES.md#structural-framing) | **2–3 hours** | 382 framing elements in the coordination selection, using an earlier ARCHKIRS Revit MCP implementation. |
+| [From a product name to a fireplace family](CASE-STUDIES.md#fireplace) | **About 13 minutes** | First editable RFA saved with the experimental ARA Family Authoring module. |
+| [Parametric furniture](CASE-STUDIES.md#parametric-furniture) | **About 90 seconds** | A table family with adjustable dimensions, later checked with two types and a furniture schedule. |
 
-The study used an earlier ARCHKIRS Revit MCP implementation. Its methods inform the development of ARA.
+The architect estimated the framing and table times. The fireplace interval was logged from the empty Family Editor to the first save. Source research, later revisions and independent checks took additional time.
 
-[Read the structural coordination study →](CASE-STUDIES.md#structural-framing)
-
-### A fireplace family from a manufacturer’s drawing
-
-We used the experimental ARA Family Authoring module to model a Renaissance Rumford 1500B fireplace directly in the Revit Family Editor.
-
-The resulting fixed-size RFA contains **292 native Revit solids and 11 materials**. A dimensional check led to a correction of eight profiles while preserving the other 284 solids.
-
-[Read the fireplace study →](CASE-STUDIES.md#fireplace) · [Browse all case studies →](CASE-STUDIES.md)
+**Try the result in Revit** · [Download the Renaissance Rumford 1500B fireplace family (.rfa)](https://github.com/archkirs/ara-revit/raw/refs/heads/main/samples/rumford-1500b/Renaissance%20Rumford%201500B.rfa) · [Sample notes](samples/rumford-1500b/README.md)
 
 ## How ARA works
 
@@ -83,7 +79,6 @@ ARA is undergoing internal trials. We are bringing the tools together in a singl
 | First public release | Planned configuration |
 |---|---|
 | Version | Alpha 1 |
-| Target date | March 31, 2027 |
 | Operating system | Windows x64 |
 | Revit version | Autodesk Revit 2026.4 |
 | First AI integration | ChatGPT |

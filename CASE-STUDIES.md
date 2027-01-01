@@ -2,19 +2,19 @@
 
 [Project overview](README.md) · [Development roadmap](ROADMAP.md)
 
-**AI in architectural design and building information modeling**
+**How much can an architect get done in the time available?**
 
-How well can an AI assistant interpret drawings, understand spatial relationships, choose a modeling method and check its work in Autodesk Revit?
+An architect can spend hours translating a product drawing into a Revit family or tracing an engineer’s framing plans. We are developing ARCHKIRS Revit Agent (ARA) so the architect can describe the task, confirm key decisions and work directly with the resulting Revit elements.
 
-As part of the development of ARCHKIRS Revit Agent (ARA), we are testing these questions on architectural assignments of varying complexity. Each study documents the source material, the work performed, the problems encountered, the decisions made and the results we could verify.
+| Study | Time | What that time covers |
+|---|---:|---|
+| 01 · [Structural framing from PDF drawings](#structural-framing) | **2–3 hours** | Estimated time to model the framing in a copy of the architectural project. |
+| 02 · [From a product name to a Revit family](#fireplace) | **About 13 minutes** | From an empty Family Editor to the first saved fireplace family. |
+| 03 · [Parametric furniture](#parametric-furniture) | **About 90 seconds** | Estimated time to create the parametric table family. |
 
-The findings guide the development of ARA’s modeling tools and verification methods. Some studies used an earlier ARCHKIRS Revit MCP implementation or experimental ARA modules. Each study identifies the tools used and the limits of the evidence.
+[Download the Rumford 1500B family for Revit (.rfa)](https://github.com/archkirs/ara-revit/raw/refs/heads/main/samples/rumford-1500b/Renaissance%20Rumford%201500B.rfa) · [How to open and place it](samples/rumford-1500b/README.md)
 
-| Study | Assignment | Area of practice |
-|---|---|---|
-| 01 | [Structural framing from PDF drawings](#structural-framing) | Structural modeling and coordination |
-| 02 | [A fireplace family from a manufacturer’s drawing](#fireplace) | Complex geometry and the Revit Family Editor |
-| 03 | [Parametric furniture families](#parametric-furniture) | Parametric modeling and schedules |
+The framing and table times are the architect’s estimates. The fireplace time comes from the modeling log. The times describe individual trials. Source research, later refinement, drawing production and independent verification are outside these modeling times. Each study identifies the software used, including earlier ARCHKIRS tools and experimental ARA modules.
 
 [Upcoming studies](#upcoming-studies) · [Testing methodology](#testing-methodology)
 
@@ -24,7 +24,9 @@ The findings guide the development of ARA’s modeling tools and verification me
 
 ## 01 · Structural framing from PDF drawings
 
-**Coordinating architecture and structure in a residential project**
+**About 2–3 hours to model the framing** · Architect’s estimate
+
+The engineer supplied three PDF sheets. In a working copy of the architectural model, we built the framing for coordination. The final selection contained **382 elements**. This let the architect review the junctions in context and take specific questions back to the engineer. The study used an earlier ARCHKIRS Revit MCP implementation.
 
 | Study details | Description |
 |---|---|
@@ -145,9 +147,19 @@ Repeating the entire assignment through the installed ARA add-in is a separate p
 
 <a name="fireplace"></a>
 
-## 02 · A fireplace family from a manufacturer’s drawing
+## 02 · From a product name to a Revit family
 
-**Renaissance Rumford 1500B**
+**About 13 minutes to the first saved RFA** · Renaissance Rumford 1500B
+
+The architect expected to spend several hours modeling this fireplace by hand. The starting point was the product name. ChatGPT located the manufacturer’s technical drawing and the architect confirmed it. ChatGPT then used the experimental ARA Family Authoring module to build an editable family directly in Revit.
+
+[**Download Renaissance Rumford 1500B.rfa**](https://github.com/archkirs/ara-revit/raw/refs/heads/main/samples/rumford-1500b/Renaissance%20Rumford%201500B.rfa) · [Loading instructions](samples/rumford-1500b/README.md)
+
+Open the file in the Revit Family Editor or use **Insert → Load Family** in a project. The sample represents one fixed product size. You can inspect the geometry, place the fireplace on a level and see how it fits the room.
+
+### How we measured the time
+
+The modeling log records **12 minutes 49 seconds** between the empty-editor check and the first saved RFA. The refined version was saved **20 minutes 30 seconds** after that same starting point. Finding the source drawing, agreeing on it and checking the family in a separate project are outside the 13-minute figure.
 
 | Study details | Description |
 |---|---|
@@ -157,7 +169,7 @@ Repeating the entire assignment through the installed ARA add-in is a separate p
 | Inputs | Manufacturer’s technical drawing in PDF format and public product documentation |
 | Revit category | Generic Models |
 | Output | RFA |
-| Status | Internal trial completed |
+| Status | Family reopened, placed and checked in a separate project on January 1, 2027 |
 
 ### 1. The assignment
 
@@ -271,9 +283,15 @@ The result is an architectural reconstruction of a single product variant with f
 
 Some internal and concealed details rely on assumptions. Refer to the manufacturer’s current installation documents for installation decisions.
 
-We verified the saved state while the family document remained open. Before offering a demonstration file, we plan to reopen the RFA, load it into a separate Revit project and inspect the resulting instances.
+### 11. Checking the file you can download
 
-### 11. What the study established
+On January 1, 2027, we loaded the family into a clean metric project and opened it for editing from that project. We saved a separate copy without the original workstation’s project paths or named text-table references. We then moved the RFA into an empty folder and opened it on its own.
+
+We loaded that copy into a second clean project, placed one instance, saved the project, closed it and reopened it. All **292 solids** matched the reference geometry, including the cut through the top plate. The assignments of all **11 materials** were preserved. Instance FP-01 appeared in four views and the schedule. Revit reported no model warnings.
+
+Neither keynotes nor assembly codes are assigned to this family. The project kept its own table settings. No accompanying text files are required. We performed these checks with a separate local Revit API test in Revit 2026.4 on one computer.
+
+### 12. What the study established
 
 The trial demonstrated a workflow for creating a detailed family from a manufacturer’s documentation with ARA’s development tools. It covered comparison of sources, identification of conflicting dimensions, native Revit geometry, material assignment, measurement, targeted correction and saving an RFA.
 
@@ -281,9 +299,9 @@ The trial demonstrated a workflow for creating a detailed family from a manufact
 
 We plan to bring document analysis, geometry creation and parametric behavior together in one workflow. An architect should be able to start with a product link or technical documents, then choose the required level of detail, parameters, materials and product information.
 
-#### Demonstration materials
+#### Try the family in Revit
 
-After further verification and a review of distribution rights, we plan to offer the RFA, model views, a dimensioned verification drawing and the original technical documentation or a link to the manufacturer’s source.
+[Download the verified RFA](https://github.com/archkirs/ara-revit/raw/refs/heads/main/samples/rumford-1500b/Renaissance%20Rumford%201500B.rfa) · [Read the sample notes](samples/rumford-1500b/README.md) · [View the manufacturer’s product page](https://icc-rsf.com/fireplace/renaissance/rumford-1500/)
 
 ---
 
@@ -291,7 +309,9 @@ After further verification and a review of distribution rights, we plan to offer
 
 ## 03 · Parametric furniture families
 
-**Parametric geometry, family types, materials and schedules**
+**About 90 seconds to create the parametric table family** · Architect’s estimate
+
+We started with the dimensions and the relationship between the tabletop and the legs. The result was a Revit family with editable dimensions. We then tested two types, placed both in a project and verified the furniture schedule. The estimate covers the initial family creation. The follow-up tests are described separately below.
 
 | Study details | Description |
 |---|---|
@@ -477,7 +497,7 @@ Where a reference model exists, we keep it separate from the source material use
 
 ## Publication of study materials
 
-We will add studies as new trials are completed. For selected cases we plan to make demonstration models, families, drawings and images available for independent review.
+The [Rumford 1500B sample family](https://github.com/archkirs/ara-revit/raw/refs/heads/main/samples/rumford-1500b/Renaissance%20Rumford%201500B.rfa) is available for independent review. We will add studies as new trials are completed. Future reports will distinguish modeling time from source preparation, revisions and verification.
 
 Publication of material from real projects depends on confidentiality requirements and the right to share the source documents.
 
