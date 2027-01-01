@@ -16,4 +16,4 @@ Tested in Autodesk Revit 2026.4. No separate image, CAD file, material library o
 
 This is an architectural model for design review. Some concealed parts and dimensions are based on modeling assumptions or catalog information for a related variant. Refer to the manufacturer’s current instructions for installation, clearances and construction.
 
-[ARCHKIRS Revit Agent](https://github.com/archkirs/ara-revit) · [Case study](https://github.com/archkirs/ara-revit/blob/main/CASE-STUDIES.md#fireplace) · [Manufacturer’s product information](https://icc-rsf.com/fireplace/renaissance/rumford-1500/)
+[ARCHKIRS Revit Agent](https://github.com/archkirs/ara-revit) · [Case study](https://github.com/archkirs/ara-revit/blob/main/CASE-STUDIES.md#fireplace) · [Manufacturer’s product information](https://icc-rsf.com/fireplace/renaissance/rumford-1500/) · [ARA on the ARCHKIRS website](https://archkirs.site/en/web-ai/archkirs-revit-agent)

@@ -1,6 +1,6 @@
 # ARCHKIRS Revit Agent · Case studies
 
-[Project overview](README.md) · [Roadmap](ROADMAP.md) · [Full collection](CASE-STUDIES.md)
+[Project overview](README.md) · [Roadmap](ROADMAP.md) · [Full collection](CASE-STUDIES.md) · [ARA on the ARCHKIRS website](https://archkirs.site/en/web-ai/archkirs-revit-agent)
 
 The project walkthrough has grown into a collection of [architectural case studies](CASE-STUDIES.md). Choose a study to see the work completed, modeling time and subsequent checks.
 

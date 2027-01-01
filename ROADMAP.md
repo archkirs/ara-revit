@@ -1,6 +1,6 @@
 # ARCHKIRS Revit Agent · Development roadmap
 
-[Project overview](README.md) · [Case studies](CASE-STUDIES.md)
+[Project overview](README.md) · [Case studies](CASE-STUDIES.md) · [ARA on the ARCHKIRS website](https://archkirs.site/en/web-ai/archkirs-revit-agent)
 
 **Updated January 1, 2027**
 

@@ -10,7 +10,7 @@ We are developing and testing ARA with ChatGPT. The architecture also allows us 
 
 **In active development · Internal testing with ChatGPT and Revit 2026.4**
 
-[Roadmap](ROADMAP.md) · [Case studies](CASE-STUDIES.md) · [ARCHKIRS](https://archkirs.site)
+[Roadmap](ROADMAP.md) · [Case studies](CASE-STUDIES.md) · [ARCHKIRS](https://archkirs.site) · [ARA on the ARCHKIRS website](https://archkirs.site/en/web-ai/archkirs-revit-agent)
 
 ## The idea behind ARA
 

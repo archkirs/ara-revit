@@ -1,6 +1,6 @@
 # ARCHKIRS Revit Agent · Case studies
 
-[Project overview](README.md) · [Development roadmap](ROADMAP.md)
+[Project overview](README.md) · [Development roadmap](ROADMAP.md) · [ARA on the ARCHKIRS website](https://archkirs.site/en/web-ai/archkirs-revit-agent)
 
 **How much can an architect get done in the time available?**
 
