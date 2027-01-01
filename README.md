@@ -1,38 +1,100 @@
-# ARA · ARCHKIRS Revit Agent
+# ARCHKIRS Revit Agent
 
-**One window moves. Which drawing still shows the old height?**
+**AI for architectural design in Autodesk Revit**
 
-ARA is a Windows add-in in development for Autodesk Revit. We are building it to help architects use ChatGPT to review a model, make a change within a chosen scope and check the drawings that depend on it.
+ARCHKIRS Revit Agent (ARA) is a professional add-in for architectural design, building information modeling (BIM) and construction documentation in Autodesk Revit.
 
-**Project preview · 1 January 2027**
+ARA connects large language models (LLMs) to Revit so architects can describe what they want to design or change in everyday language.
 
-**Alpha 1 target · 31 March 2027**
+We are developing and testing ARA with ChatGPT. The architecture also allows us to add support for Claude, Gemini, Grok and locally hosted language models.
 
-This repository introduces the project. The installer is still in development. This preview contains English documentation and fictional example data only.
+**In active development · Target date for Alpha 1 — March 31, 2027**
 
-## Start with a 100 mm change
+[Roadmap](ROADMAP.md) · [Case studies](CASE-STUDIES.md) · [ARCHKIRS](https://archkirs.site)
 
-An architect raises a window sill from 900 to 1,000 mm. The window stays 1,200 mm high. A section shows the new head height, but a typed note still quotes the old value. Which one would you issue?
+## The idea behind ARA
 
-[Check the worked example](WALKTHROUGH.md#window) · [Explore three model checks](WALKTHROUGH.md) · [See the development roadmap](ROADMAP.md)
+Our goal is to support architects throughout a building project, from reviewing source documents and creating the model to issuing construction drawings and coordinating revisions across disciplines.
 
-## What we are testing
+The architect sets the design intent, develops the layout and chooses structural systems, materials and construction methods. ARA analyzes the task, plans the work, selects the appropriate Revit tools, models the elements and checks the result.
 
-- **Model review.** Find missing information, compare selections and check quantities.
-- **Architecture.** Create and edit elements and families. Keep supporting construction and finishes independently editable.
-- **Documentation.** Check dimensions, tags, schedules, sheet layout and PDF output.
-- **Automation.** Test repeatable Dynamo layouts and changes to the geometry underneath them.
+We pay particular attention to how the building will be constructed, how easily the model can be edited and how reliably other members of the design team can use it.
 
-Our development builds have exercised individual modeling and drawing operations in Revit. We are testing which workflows can be repeated from a clean installation. Alpha 1 will include the functions that pass those checks. The release notes will list supported versions, accounts, access modes and limitations.
+## From source documents to a BIM model
 
-## Who controls the model?
+A project may start with a written brief, sketches, photographs, plans, elevations, sections, PDF drawings, product catalogs or an existing BIM model.
 
-The architect chooses the project and grants access. We are testing three modes. **Read Only** is for inspection. **Review** lets you inspect supported changes before applying them. **Autonomous** is for work you explicitly authorize within a defined scope.
+One of our main goals is to build an editable Revit model even when the available drawings are incomplete. We are developing ARA to reconcile information across documents, look up missing technical data in public sources when web access is available, flag discrepancies and ask the architect to resolve decisions that affect the design.
 
-Revit operations run on the workstation. A connected AI service may receive information needed for a request. Please keep project files, screenshots, credentials and client details out of public discussions.
+## Core capabilities in development
 
-## Follow the project
+| Area | Scope |
+|---|---|
+| Architectural modeling | Create and edit building elements and their relationships in Revit. |
+| Structural modeling | Model structural components from the engineer’s drawings. |
+| Family Editor | Create parametric families from drawings, images and product documentation. |
+| Dynamo integration | Use computational design to model complex assemblies and individual finish components. |
+| Construction documentation | Prepare drawings, dimensions, schedules and sheets, then issue PDFs. |
+| BIM analysis | Check geometry, parameters and the impact of design changes. |
+| Coordination | Compare architectural, structural and building services models. |
 
-Star this repository to find it again. We will share the supported workflows and installation instructions here when the first alpha is ready.
+Longer-term plans include building services design, site and landscape modeling, office BIM standards and **Scan to BIM**, the automated creation of editable models of existing buildings from point clouds.
 
-ARA is an independent project by ARCHKIRS.
+[Explore current capabilities, planned features and release milestones →](ROADMAP.md)
+
+## Case studies
+
+### Structural framing from PDF drawings
+
+Using the structural engineer’s drawings, we modeled beams, joists, rafters and headers in a working copy of an existing architectural model. The study covered **382 framing elements**. It revealed a beam projecting beyond an exterior wall and produced drawings for review with the engineer.
+
+The study used an earlier ARCHKIRS Revit MCP implementation. Its methods inform the development of ARA.
+
+[Read the structural coordination study →](CASE-STUDIES.md#structural-framing)
+
+### A fireplace family from a manufacturer’s drawing
+
+We used the experimental ARA Family Authoring module to model a Renaissance Rumford 1500B fireplace directly in the Revit Family Editor.
+
+The resulting fixed-size RFA contains **292 native Revit solids and 11 materials**. A dimensional check led to a correction of eight profiles while preserving the other 284 solids.
+
+[Read the fireplace study →](CASE-STUDIES.md#fireplace) · [Browse all case studies →](CASE-STUDIES.md)
+
+## How ARA works
+
+ARA runs on the architect’s computer and communicates with Autodesk Revit through its own local software module.
+
+The connected language model interprets the request, analyzes the information available to it and plans the work. ARA’s local tools perform operations in Revit and check the results.
+
+The architect chooses which projects ARA can access and how independently it can work, from read-only analysis to carrying out an authorized task. Depending on the connection, the AI service may receive project information needed to process the request.
+
+## About the developer
+
+ARA is being developed by a practicing architect with more than 20 years of professional experience in architectural design and construction.
+
+The project draws on experience designing buildings, producing construction documents, coordinating with engineers and seeing projects through construction.
+
+[About the developer →](https://archkirs.site/en/about)
+
+## Project status
+
+ARA is undergoing internal trials. We are bringing the tools together in a single installable product. The public installer is still in development.
+
+| First public release | Planned configuration |
+|---|---|
+| Version | Alpha 1 |
+| Target date | March 31, 2027 |
+| Operating system | Windows x64 |
+| Revit version | Autodesk Revit 2026.4 |
+| First AI integration | ChatGPT |
+| Interface and documentation | English |
+
+## Open source and distribution
+
+We plan to distribute ARA free of charge through GitHub and release our own code under the [Mozilla Public License 2.0](https://www.mozilla.org/en-US/MPL/2.0/).
+
+Users will be able to run ARA without a separate ARCHKIRS subscription. Autodesk Revit and the selected AI service remain subject to their providers’ terms.
+
+---
+
+**ARCHKIRS** · [Website](https://archkirs.site) · [About](https://archkirs.site/en/about) · [Web & AI](https://archkirs.site/en/web-ai)
