@@ -1,6 +1,6 @@
-# ARCHKIRS Revit Agent
+![ARCHKIRS Revit Agent (ARA)](assets/ara-banner.png)
 
-**AI for architectural design in Autodesk Revit**
+# AI for architectural design in Autodesk Revit
 
 ARCHKIRS Revit Agent (ARA) is a professional add-in for architectural design, building information modeling (BIM) and construction documentation in Autodesk Revit.
 
