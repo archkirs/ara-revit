@@ -16,6 +16,8 @@ ARA is in internal testing. Alpha 1 is planned for Windows x64, Revit 2026.4 and
 - [Suggest a Revit workflow](https://github.com/archkirs/ara-revit/issues/new?template=workflow.yml) and describe how you would check the result.
 - [Report a problem](https://github.com/archkirs/ara-revit/issues/new?template=problem.yml) with a sample, documentation or an ARA build you have tested.
 
-**Everything posted here is public.** Use a small fictional example. Keep client drawings, project files, addresses, unedited screenshots, logs and access credentials private. Do not post security vulnerabilities in public issues.
+**Everything posted here is public.** Use a small fictional example. Keep client drawings, project files, addresses, unedited screenshots, logs and access credentials private. For suspected vulnerabilities, follow the [private reporting instructions](SECURITY.md).
+
+Want to improve a guide or share a test case? See [Contributing](CONTRIBUTING.md).
 
 [Back to the project](README.md)

@@ -11,7 +11,7 @@ We are developing and testing ARA with ChatGPT. The architecture also allows us 
 **Internal testing · ChatGPT and Revit 2026.4**  
 The public Alpha 1 installer is still in development. To hear when a release is published, choose **Watch → Custom → Releases** on GitHub.
 
-[Explore the sample Revit family](samples/rumford-1500b/README.md) · [Questions and feedback](SUPPORT.md)
+[Explore the sample Revit family](samples/rumford-1500b/README.md) · [Questions and feedback](SUPPORT.md) · [Contribute](CONTRIBUTING.md) · [Report a security concern](SECURITY.md)
 
 [Roadmap](ROADMAP.md) · [Case studies](CASE-STUDIES.md) · [ARCHKIRS](https://archkirs.site) · [ARA on the ARCHKIRS website](https://archkirs.site/en/web-ai/archkirs-revit-agent)
 
