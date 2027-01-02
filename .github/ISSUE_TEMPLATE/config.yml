@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security concern privately
+    url: https://github.com/archkirs/ara-revit/blob/main/SECURITY.md
+    about: Read the private reporting instructions before sharing any details.
+  - name: Find the sample family and release information
+    url: https://github.com/archkirs/ara-revit/blob/main/SUPPORT.md
+    about: Check what is available today and how to follow Alpha 1.
