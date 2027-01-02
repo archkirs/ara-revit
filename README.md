@@ -8,7 +8,10 @@ Describe the task in everyday language, confirm the design decisions and continu
 
 We are developing and testing ARA with ChatGPT. The architecture also allows us to add support for Claude, Gemini, Grok and locally hosted language models.
 
-**In active development · Internal testing with ChatGPT and Revit 2026.4**
+**Internal testing · ChatGPT and Revit 2026.4**  
+The public Alpha 1 installer is still in development. To hear when a release is published, choose **Watch → Custom → Releases** on GitHub.
+
+[Explore the sample Revit family](samples/rumford-1500b/README.md) · [Questions and feedback](SUPPORT.md)
 
 [Roadmap](ROADMAP.md) · [Case studies](CASE-STUDIES.md) · [ARCHKIRS](https://archkirs.site) · [ARA on the ARCHKIRS website](https://archkirs.site/en/web-ai/archkirs-revit-agent)
 

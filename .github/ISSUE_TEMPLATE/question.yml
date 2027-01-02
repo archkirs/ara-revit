@@ -1,0 +1,21 @@
+name: Ask a question
+description: Ask about a sample, case study or planned capability.
+title: "[Question] "
+body:
+  - type: markdown
+    attributes:
+      value: "This issue will be public. Use fictional data. Omit client files, personal details, credentials, raw logs and security vulnerabilities."
+  - type: textarea
+    id: question
+    attributes:
+      label: "What would you like to know?"
+      placeholder: "Can I inspect the fireplace family without installing ARA?"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: "Where did the question come up?"
+      placeholder: "Link to a specific section or describe your setup."
+    validations:
+      required: false
