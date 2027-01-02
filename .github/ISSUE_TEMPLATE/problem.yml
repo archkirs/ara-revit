@@ -1,0 +1,28 @@
+name: Report a problem
+description: Report a reproducible issue with a sample, documentation or a test build.
+title: "[Problem] "
+body:
+  - type: markdown
+    attributes:
+      value: "This issue will be public. Use fictional data. Omit client files, personal details, credentials, raw logs and security vulnerabilities."
+  - type: textarea
+    id: area
+    attributes:
+      label: "Which file, page or build is affected?"
+      placeholder: "Include the file name or link and your Revit and ARA versions if applicable."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "How can someone reproduce it?"
+      placeholder: "Describe the smallest example using fictional data."
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: "What did you expect and what happened instead?"
+      placeholder: "Include only the relevant, anonymized error text."
+    validations:
+      required: true

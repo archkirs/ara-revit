@@ -1,0 +1,28 @@
+name: Suggest a Revit workflow
+description: Describe a task you would like ARA to help with.
+title: "[Workflow] "
+body:
+  - type: markdown
+    attributes:
+      value: "This issue will be public. Use fictional data. Omit client files, personal details, credentials, raw logs and security vulnerabilities."
+  - type: textarea
+    id: task
+    attributes:
+      label: "What do you do in Revit today?"
+      placeholder: "I check door marks against a schedule before issuing drawings."
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "What should ARA do, and how would you verify it?"
+      placeholder: "List duplicate marks by level and element ID. Leave the model unchanged."
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: "Which constraints matter?"
+      placeholder: "Revit version, units, linked models, phases or office standards."
+    validations:
+      required: false
